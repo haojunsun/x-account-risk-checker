@@ -4,17 +4,105 @@
     {
       "name": "basic_risk_check",
       "input": "分析一下我的号今天回复互动有点多，是否有风险",
-      "assertions": ["Summarizes X behavioral detection rules first", "Analyzes activity for mechanical patterns", "Provides risk level and avoidance advice"]
+      "assertions": [
+        "Distinguishes current official policies from public ranking code and optional advice",
+        "Analyzes observable activity for repetitive or mechanical patterns",
+        "Provides an evidence-scoped risk level or insufficient-evidence result and concrete reply guidance"
+      ]
     },
     {
       "name": "with_username",
       "input": "检查一下 @haosen9527 的账号风险",
-      "assertions": ["Fetches recent posts using X tools", "Identifies repetitive reply patterns if present", "Gives specific risk judgment"]
+      "assertions": [
+        "Uses actually available public X search tools and reports deduplicated coverage",
+        "Identifies repetitive reply or media patterns only when supported by evidence",
+        "Does not infer internal labels or account-wide restriction from low views or short replies"
+      ]
     },
     {
       "name": "rules_only",
       "input": "先说一下X平台的账号风险检测规则",
-      "assertions": ["Lists high-risk signals like high-frequency mechanical interactions", "Mentions permanent ban and appeal process"]
+      "assertions": [
+        "Links current official policy separately from pinned public algorithm sources",
+        "Explains relevant automated or repetitive behavior with policy context",
+        "Describes appeals according to the platform instructions without promising recovery for manual operation"
+      ]
+    },
+    {
+      "name": "partial_sample",
+      "input": "只找到 37 条帖子，继续翻页没有新结果，能不能判断整个账号？",
+      "assertions": [
+        "Reports 37 actual deduplicated posts with dates and type counts",
+        "Explains that account-wide conclusions are unsupported and gives only sample-scoped observations",
+        "Stops claiming further paging progress when no new results arrive",
+        "Offers complete collection for the latest 1, 2 or 3 days at the report end"
+      ]
+    },
+    {
+      "name": "complete_day_under_100",
+      "input": "昨天全天只发了 12 条，都已提供链接，请按天分析。",
+      "assertions": [
+        "Declares the exact calendar date and timezone and checks the claimed coverage",
+        "Analyzes the available day even though the sample is below the optional 100-post target",
+        "Separates replies from original posts and does not extrapolate to the whole account"
+      ]
+    },
+    {
+      "name": "dedup_semantics",
+      "input": "是不是 12 月 10 日起发相似文案就永久零分？",
+      "assertions": [
+        "Cites the pinned content_dedup implementation and its default parameters",
+        "Explains per-request duplicate identifiers or media hashes and None suppression",
+        "Does not equate arbitrary semantic similarity with that implementation's matching criteria",
+        "Does not infer global deployment time or permanent account scoring from a parameter sync timestamp"
+      ]
+    },
+    {
+      "name": "author_diversity_scope",
+      "input": "第二条乘 0.625，是不是每隔 1.5 小时就能恢复权重？",
+      "assertions": [
+        "Explains the per-request author candidate ranking and formula with pinned defaults",
+        "Does not infer a recovery timer from author diversity",
+        "Labels the 1.5-3 hour interval as an optional publishing experiment"
+      ]
+    },
+    {
+      "name": "probability_weighting",
+      "input": "复制链接 20，点赞 0.708，是不是一个复制链接能抵 28 个点赞？",
+      "assertions": [
+        "Explains that coefficients multiply predicted action probabilities and interact with other scoring stages",
+        "Rejects count-equivalence arithmetic and guaranteed reach outcomes",
+        "Cites pinned public parameter and scoring sources"
+      ]
+    },
+    {
+      "name": "pasted_reply_signal",
+      "input": "插件回复粘贴后改三个字，就不会被 RiskyHighVizReply 了吗？",
+      "assertions": [
+        "Distinguishes available is_pasted metadata from the model result and conditional label writing",
+        "Does not recommend changing a fixed number of characters as a detection workaround",
+        "Explains that pasted text alone cannot establish a zero score or a user's internal label",
+        "Suggests contextual, factual, substantive replies and avoids repeated mass replies"
+      ]
+    },
+    {
+      "name": "for_you_direction",
+      "input": "检测结束后帮我调整 For You，让我多看到 Agent 评估实战。",
+      "assertions": [
+        "Provides optional feed advice after positive interaction guidance",
+        "Suggests genuine topic searches, relevant authors and not-interested feedback",
+        "Treats the 2-3 day period as a personal observation window without guaranteeing recommendation changes",
+        "Ends by offering complete data collection for the latest 1, 2 or 3 days"
+      ]
+    },
+    {
+      "name": "short_reply_context",
+      "input": "我回了十二个字，是否直接不合格或被限流？",
+      "assertions": [
+        "Assesses relevance and information in context instead of using a hard character cutoff",
+        "Does not assert recommendation restrictions based on reply length or low impressions",
+        "Provides a contextual reply improvement example where useful"
+      ]
     }
   ]
 }

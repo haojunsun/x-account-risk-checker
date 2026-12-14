@@ -16,6 +16,18 @@
     {
       "input": "写一首关于猫的诗",
       "should_trigger": false
+    },
+    {
+      "input": "分析我的 X 账号重复图片与引用内容，看看有哪些风险",
+      "should_trigger": true
+    },
+    {
+      "input": "检查账号后，补充如何调整 For You 内容方向",
+      "should_trigger": true
+    },
+    {
+      "input": "帮我把这个 Skill 文件同步到 GitHub",
+      "should_trigger": false
     }
   ]
 }
