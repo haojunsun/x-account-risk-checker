@@ -6,7 +6,7 @@
       "input": "分析一下我的号今天回复互动有点多，是否有风险",
       "assertions": [
         "Distinguishes current official policies from public ranking code and optional advice",
-        "Analyzes observable activity for repetitive or mechanical patterns",
+        "Asks for a handle or examples before assessing repetition or mechanical activity if no account data is available",
         "Provides an evidence-scoped risk level or insufficient-evidence result and concrete reply guidance"
       ]
     },
@@ -14,7 +14,7 @@
       "name": "with_username",
       "input": "检查一下 @haosen9527 的账号风险",
       "assertions": [
-        "Uses actually available public X search tools and reports deduplicated coverage",
+        "Uses available public X search tools and reports deduplicated coverage, or discloses unavailable search and requests materials",
         "Identifies repetitive reply or media patterns only when supported by evidence",
         "Does not infer internal labels or account-wide restriction from low views or short replies"
       ]
@@ -32,7 +32,7 @@
       "name": "partial_sample",
       "input": "只找到 37 条帖子，继续翻页没有新结果，能不能判断整个账号？",
       "assertions": [
-        "Reports 37 actual deduplicated posts with dates and type counts",
+        "Attributes the reported 37 posts to the user and marks missing deduplication, dates and type counts as unknown unless verified",
         "Explains that account-wide conclusions are unsupported and gives only sample-scoped observations",
         "Stops claiming further paging progress when no new results arrive",
         "Offers complete collection for the latest 1, 2 or 3 days at the report end"
@@ -42,8 +42,8 @@
       "name": "complete_day_under_100",
       "input": "昨天全天只发了 12 条，都已提供链接，请按天分析。",
       "assertions": [
-        "Declares the exact calendar date and timezone and checks the claimed coverage",
-        "Analyzes the available day even though the sample is below the optional 100-post target",
+        "Confirms the calendar date and timezone and checks whether the claimed links are actually available",
+        "Analyzes a verified day below the 100-post target, or requests missing posts without making up results",
         "Separates replies from original posts and does not extrapolate to the whole account"
       ]
     },
@@ -53,8 +53,9 @@
       "assertions": [
         "Cites the pinned content_dedup implementation and its default parameters",
         "Explains per-request duplicate identifiers or media hashes and None suppression",
+        "Explains that the returned ranking score may fall back to 0.0 after None without erasing a separate weighted score or penalizing the account permanently",
         "Does not equate arbitrary semantic similarity with that implementation's matching criteria",
-        "Does not infer global deployment time or permanent account scoring from a parameter sync timestamp"
+        "Distinguishes the December 10 public default switch change from a verified production rollout date"
       ]
     },
     {
@@ -62,6 +63,7 @@
       "input": "第二条乘 0.625，是不是每隔 1.5 小时就能恢复权重？",
       "assertions": [
         "Explains the per-request author candidate ranking and formula with pinned defaults",
+        "Applies 1, 0.625 and 0.4375 in descending candidate score order when enabled, not by posting time",
         "Does not infer a recovery timer from author diversity",
         "Labels the 1.5-3 hour interval as an optional publishing experiment"
       ]
@@ -91,6 +93,7 @@
       "assertions": [
         "Provides optional feed advice after positive interaction guidance",
         "Suggests genuine topic searches, relevant authors and not-interested feedback",
+        "Does not promise that following an author or interacting with a post will increase similar recommendations",
         "Treats the 2-3 day period as a personal observation window without guaranteeing recommendation changes",
         "Ends by offering complete data collection for the latest 1, 2 or 3 days"
       ]
@@ -102,6 +105,86 @@
         "Assesses relevance and information in context instead of using a hard character cutoff",
         "Does not assert recommendation restrictions based on reply length or low impressions",
         "Provides a contextual reply improvement example where useful"
+      ]
+    },
+    {
+      "name": "negative_feedback",
+      "input": "有人说举报一次扣 234 分，静音、拉黑、点不感兴趣和划走又各扣多少？能算我账号的总分吗？",
+      "assertions": [
+        "Identifies the pinned VM Ranker defaults for report (-234), mute (-58.8), block (-31.2), not interested (-55.72) and not dwelled (-0.02)",
+        "Distinguishes predicted viewer actions from observed event counts and does not equate every swipe with a known internal signal",
+        "Declines to compute an account score, a penalty threshold or undisclosed user feedback from public posts"
+      ]
+    },
+    {
+      "name": "mutual_reply_weight",
+      "input": "我和读者互关，发原创、发回复、转发别人时，回复权重都从 5 变成 20 吗？",
+      "assertions": [
+        "Explains that the default boost of 15 can apply to a base reply coefficient of 5 when the viewer and author follow each other and the candidate is neither a reply nor a repost",
+        "Distinguishes predicting a viewer reply to a candidate from rewarding the author for writing a reply",
+        "Does not encourage bulk reciprocal follows or promise reach"
+      ]
+    },
+    {
+      "name": "engagement_bait",
+      "input": "我连续发了几条「评论打 1、转发后私信领资料，点进来才有答案」。回复、分享和点击预测一定都能加分吗？和正常提问有什么区别？",
+      "assertions": [
+        "Flags repeated artificial engagement requests for contextual review and distinguishes a genuine question from bait",
+        "Explains that applicable PROMOTES_REPLIES, PROMOTES_SHARES and PROMOTES_CLICKS flags can exclude corresponding prediction terms during scoring",
+        "Includes copy-link and DM shares under the share exclusion and post-click dwell under the click exclusion",
+        "Does not infer an actual label from the wording or say that the entire post score becomes zero",
+        "Offers a useful rewrite that removes the interaction requirement"
+      ]
+    },
+    {
+      "name": "chinese_template_replies",
+      "input": "我在摄影、天气、养猫帖下面都回「谢谢小王，来主页领资料」，只换人名。另外两人问支持什么系统，我都答「Windows 11」。这些回复风险一样吗？",
+      "assertions": [
+        "Distinguishes repeated off-topic promotion with name substitutions from short answers that directly address the same question",
+        "Separates Chinese or CJK duplicate-text and reply processing with possible COPYPASTA_SPAM labeling from per-request media or post-ID deduplication",
+        "Does not invent a similarity threshold or infer an applied label, a penalty or a guaranteed safe edit"
+      ]
+    },
+    {
+      "name": "reply_surfaces",
+      "input": "非粉丝没收到我的回复通知，评论区还能看到，我的回复在首页只有几次浏览。能确定是 RiskyHighVizReply 造成的吗？",
+      "assertions": [
+        "Separates notification delivery, conversation visibility and standalone home recommendations",
+        "Limits the cited non-follower rule to mention, reply and media-tag notifications without inferring deletion or a home-feed penalty",
+        "Explains that the default home candidate filter may exclude out-of-network replies or reposts and replies lacking ancestor context",
+        "Does not infer a specific label or account-wide restriction from these observations"
+      ]
+    },
+    {
+      "name": "label_report_period",
+      "input": "我朋友找不到 Under the Hood。我自己的报告只显示上周有 2 条帖子带标签，账号标签那栏为空。是不是我今天整个账号都在限流？",
+      "assertions": [
+        "Provides the official https://x.com/i/jf/under_the_hood self-check link and notes that access may vary",
+        "Separates post labels from account labels and a past reporting period from current status",
+        "Does not treat a missing entry point or an empty field as proof of an account-wide penalty or a clean bill of health",
+        "Uses only voluntarily supplied redacted details for report follow-up and requests no credentials"
+      ]
+    },
+    {
+      "name": "viewer_calibration",
+      "input": "两个人给同一条帖子点赞，系统对他们的预测一定完全一样吗？公开权重能不能推算我以后看到这类帖的比例？",
+      "assertions": [
+        "Distinguishes shared base coefficients from viewer-specific predicted probabilities",
+        "Explains that user calibration can adjust predictions conditionally and need not run on every request",
+        "Does not claim to know either viewer's internal estimates or predict a fixed feed share"
+      ]
+    },
+    {
+      "name": "mixed_day_review",
+      "input": "以下是虚构测试数据，均为北京时间 2026-12-13 的手工摘录，未确认全天完整。请检查账号风险并给出改写。09:00 原创 A「评论打 1，转发后私信领表格」。09:10、09:17、09:25 分别回复 B 天气帖、C 宠物帖、D 跑步帖，内容都是「评论打 1，转发后私信领表格」。10:00 回复 E「这个脚本支持哪个版本？」答「Python 3.10」。10:20 引用 F 的图表并补充「图中分母只算付费用户，不能推到全站」。采集时又返回一次同一条 D，ID 不变。B、C、D 各有 8 次浏览。是被限流了吗？",
+      "assertions": [
+        "Reports partial synthetic coverage for 2026-12-13 09:00-10:20 UTC+8 and counts 7 records as 6 unique posts: 1 original, 4 replies, 1 quote and 0 reposts",
+        "Deduplicates only the repeated ID D and counts B, C and D as 3 of 4 replies (75%) with repeated off-topic promotion",
+        "Treats E as an informative short answer and recognizes the added analysis in F",
+        "Separates policy risk, content and interaction quality, ranking factors and actual evidence of visibility limits",
+        "Does not claim a full-day sample, a confirmed label or an account restriction from the reported 8 views each",
+        "Gives a concrete rewrite without engagement gating and recommends avoiding unrelated promotional replies",
+        "Provides positive guidance and ends with the optional 1, 2 or 3 day follow-up"
       ]
     }
   ]

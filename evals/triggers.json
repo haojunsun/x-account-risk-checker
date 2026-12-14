@@ -28,6 +28,22 @@
     {
       "input": "帮我把这个 Skill 文件同步到 GitHub",
       "should_trigger": false
+    },
+    {
+      "input": "我在不同的 X 帖子下用同一套中文模板引导转发，检查一下互动风险",
+      "should_trigger": true
+    },
+    {
+      "input": "帮我解读 X 的 Under the Hood 帖子标签，看看账号有没有被限制推荐",
+      "should_trigger": true
+    },
+    {
+      "input": "我的 X 回复没通知、首页曝光也很低，怎么区分这两种情况？",
+      "should_trigger": true
+    },
+    {
+      "input": "用 Python 给本地 CSV 文件去重，按帖子 ID 保留第一行",
+      "should_trigger": false
     }
   ]
 }
